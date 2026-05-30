@@ -82,6 +82,7 @@ import { Route as ApiModelInfoRouteImport } from './routes/api/model/info'
 import { Route as ApiMemoryWriteRouteImport } from './routes/api/memory/write'
 import { Route as ApiMemorySearchRouteImport } from './routes/api/memory/search'
 import { Route as ApiMemoryReadRouteImport } from './routes/api/memory/read'
+import { Route as ApiMemoryOpenvikingGraphRouteImport } from './routes/api/memory/openviking-graph'
 import { Route as ApiMemoryListRouteImport } from './routes/api/memory/list'
 import { Route as ApiMcpServersRouteImport } from './routes/api/mcp/servers'
 import { Route as ApiMcpReloadRouteImport } from './routes/api/mcp/reload'
@@ -462,6 +463,12 @@ const ApiMemoryReadRoute = ApiMemoryReadRouteImport.update({
   path: '/read',
   getParentRoute: () => ApiMemoryRoute,
 } as any)
+const ApiMemoryOpenvikingGraphRoute =
+  ApiMemoryOpenvikingGraphRouteImport.update({
+    id: '/openviking-graph',
+    path: '/openviking-graph',
+    getParentRoute: () => ApiMemoryRoute,
+  } as any)
 const ApiMemoryListRoute = ApiMemoryListRouteImport.update({
   id: '/list',
   path: '/list',
@@ -603,6 +610,7 @@ export interface FileRoutesByFullPath {
   '/api/mcp/reload': typeof ApiMcpReloadRoute
   '/api/mcp/servers': typeof ApiMcpServersRoute
   '/api/memory/list': typeof ApiMemoryListRoute
+  '/api/memory/openviking-graph': typeof ApiMemoryOpenvikingGraphRoute
   '/api/memory/read': typeof ApiMemoryReadRoute
   '/api/memory/search': typeof ApiMemorySearchRoute
   '/api/memory/write': typeof ApiMemoryWriteRoute
@@ -691,6 +699,7 @@ export interface FileRoutesByTo {
   '/api/mcp/reload': typeof ApiMcpReloadRoute
   '/api/mcp/servers': typeof ApiMcpServersRoute
   '/api/memory/list': typeof ApiMemoryListRoute
+  '/api/memory/openviking-graph': typeof ApiMemoryOpenvikingGraphRoute
   '/api/memory/read': typeof ApiMemoryReadRoute
   '/api/memory/search': typeof ApiMemorySearchRoute
   '/api/memory/write': typeof ApiMemoryWriteRoute
@@ -781,6 +790,7 @@ export interface FileRoutesById {
   '/api/mcp/reload': typeof ApiMcpReloadRoute
   '/api/mcp/servers': typeof ApiMcpServersRoute
   '/api/memory/list': typeof ApiMemoryListRoute
+  '/api/memory/openviking-graph': typeof ApiMemoryOpenvikingGraphRoute
   '/api/memory/read': typeof ApiMemoryReadRoute
   '/api/memory/search': typeof ApiMemorySearchRoute
   '/api/memory/write': typeof ApiMemoryWriteRoute
@@ -872,6 +882,7 @@ export interface FileRouteTypes {
     | '/api/mcp/reload'
     | '/api/mcp/servers'
     | '/api/memory/list'
+    | '/api/memory/openviking-graph'
     | '/api/memory/read'
     | '/api/memory/search'
     | '/api/memory/write'
@@ -960,6 +971,7 @@ export interface FileRouteTypes {
     | '/api/mcp/reload'
     | '/api/mcp/servers'
     | '/api/memory/list'
+    | '/api/memory/openviking-graph'
     | '/api/memory/read'
     | '/api/memory/search'
     | '/api/memory/write'
@@ -1049,6 +1061,7 @@ export interface FileRouteTypes {
     | '/api/mcp/reload'
     | '/api/mcp/servers'
     | '/api/memory/list'
+    | '/api/memory/openviking-graph'
     | '/api/memory/read'
     | '/api/memory/search'
     | '/api/memory/write'
@@ -1658,6 +1671,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMemoryReadRouteImport
       parentRoute: typeof ApiMemoryRoute
     }
+    '/api/memory/openviking-graph': {
+      id: '/api/memory/openviking-graph'
+      path: '/openviking-graph'
+      fullPath: '/api/memory/openviking-graph'
+      preLoaderRoute: typeof ApiMemoryOpenvikingGraphRouteImport
+      parentRoute: typeof ApiMemoryRoute
+    }
     '/api/memory/list': {
       id: '/api/memory/list'
       path: '/list'
@@ -1801,6 +1821,7 @@ const ApiHermesTasksRouteWithChildren = ApiHermesTasksRoute._addFileChildren(
 
 interface ApiMemoryRouteChildren {
   ApiMemoryListRoute: typeof ApiMemoryListRoute
+  ApiMemoryOpenvikingGraphRoute: typeof ApiMemoryOpenvikingGraphRoute
   ApiMemoryReadRoute: typeof ApiMemoryReadRoute
   ApiMemorySearchRoute: typeof ApiMemorySearchRoute
   ApiMemoryWriteRoute: typeof ApiMemoryWriteRoute
@@ -1808,6 +1829,7 @@ interface ApiMemoryRouteChildren {
 
 const ApiMemoryRouteChildren: ApiMemoryRouteChildren = {
   ApiMemoryListRoute: ApiMemoryListRoute,
+  ApiMemoryOpenvikingGraphRoute: ApiMemoryOpenvikingGraphRoute,
   ApiMemoryReadRoute: ApiMemoryReadRoute,
   ApiMemorySearchRoute: ApiMemorySearchRoute,
   ApiMemoryWriteRoute: ApiMemoryWriteRoute,
